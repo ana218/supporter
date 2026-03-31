@@ -2,11 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../public/shared/strings.dart';
-import '../../src/activities/activities_screen.dart';
-import '../../src/kpis/kpis_screen.dart';
-import '../../src/profile/profile_screen.dart';
-import '../../src/review meeting/review_meeting_screen.dart';
-import '../../src/time sheet/time_sheet_screen.dart';
+import '../../src/home/home_page.dart';
 import 'bottom_navigation_bar_states.dart';
 
 class BottomNavBarCubit extends Cubit<BottomNavBarStates> {
@@ -48,11 +44,11 @@ class BottomNavBarCubit extends Cubit<BottomNavBarStates> {
   ];
 
   List<Widget> get screens => const [
-    ActivitiesScreen(),
-    ReviewMeetingScreen(),
-    KpisScreen(),
-    TimeSheetScreen(),
-    ProfileScreen(),
+    HomePage(),
+    HomePage(),
+    HomePage(),
+    HomePage(),
+    HomePage(),
   ];
 
   void changeBottomNavBar(int index) {

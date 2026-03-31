@@ -91,7 +91,7 @@ class AuthCubit extends Cubit<AuthState> with RouteAwareCubit {
   @override
   void onPageOpened(String routeName, {Object? args}) {
     print("✅ AuthCubit: $routeName opened");
-    if (routeName == AppRoutes.updateScreen) {
+    if (routeName == AppRoutes.updatePage) {
       updateData(loginStatus: RequestStatus.initial);
     }
   }

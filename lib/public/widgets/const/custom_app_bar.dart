@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../../src/notification/widget/notification_appbar_icon_widget.dart';
 import '../../../src/widget/pub_text_style.dart';
 import '../../shared/strings.dart';
 import '../../theme/app_colors.dart';
