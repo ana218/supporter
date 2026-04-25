@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -7,7 +9,6 @@ import '../../public/helpers/init_getit.dart';
 import '../../public/routes/app_route_observer.dart';
 import '../../public/routes/routes.dart';
 import '../../public/shared/enum.dart';
-import '../../public/shared/messages.dart';
 import '../../public/shared/publice_fun.dart';
 import '../../public/shared/strings.dart';
 import '../../public/widgets/const/message_toast.dart';
@@ -52,11 +53,13 @@ class AuthCubit extends Cubit<AuthState> with RouteAwareCubit {
   // 🔹 تحديث بيانات النموذج (حقول الفورم)
   void updateData({
     RequestStatus? loginStatus,
-    bool resetEmail = false,
+    bool resetData = false,
+    File? image,
+    String? name,
     String? email,
-    bool resetPassword = false,
+    String? phone,
     String? password,
-    bool resetSaveUser = false,
+    String? confirmPass,
     bool? saveUser,
     UserModel? user,
     bool? darkMode,
@@ -65,14 +68,16 @@ class AuthCubit extends Cubit<AuthState> with RouteAwareCubit {
     emit(
       state.copyWith(
         loginStatus: loginStatus ?? state.loginStatus,
-        email: resetEmail
-            ? ''
-            : (email ?? state.email ?? sharedPref.getString("email")),
-        password: resetPassword
-            ? ''
-            : (password ?? state.password ?? sharedPref.getString("password")),
-        saveUser: saveUser ?? state.saveUser ?? sharedPref.getBool("saveUser"),
-        user: user ?? state.user,
+        image: resetData ? null : (image ?? state.image),
+        name: resetData ? null : (name ?? state.name),
+        email: resetData ? null : (name ?? state.name),
+        phone: resetData ? null : (name ?? state.name),
+        password: resetData ? null : (name ?? state.name),
+        confirmPass: resetData ? null : (name ?? state.name),
+        saveUser: resetData
+            ? false
+            : (saveUser ?? state.saveUser ?? sharedPref.getBool("saveUser")),
+        user: resetData ? null : (user ?? state.user),
         darkMode: darkMode ?? state.darkMode ?? Strings.darkMode,
         error: error ?? state.error,
       ),

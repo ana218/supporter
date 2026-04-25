@@ -28,7 +28,7 @@ class RowWithExpandValueWidget extends StatelessWidget {
           spacing: space5,
           crossAxisAlignment: crossAxisAlignment ?? CrossAxisAlignment.center,
           children: [
-            Expanded(child: PubTextStyle(title, style: AppText.labelS)),
+            Expanded(child: PubTextStyle(title, style: AppText.greyS)),
             Expanded(flex: 3, child: valueWidget ?? PubTextStyle(value)),
           ],
         ),

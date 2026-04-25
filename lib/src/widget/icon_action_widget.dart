@@ -10,11 +10,12 @@ class IconActionWidget extends StatelessWidget {
     super.key,
     this.width,
     this.height,
-    this.size,
+    this.size = 20,
     this.icon,
     this.onTap,
     this.color,
     this.text,
+    this.style,
   });
   final double? width;
   final double? height;
@@ -22,6 +23,7 @@ class IconActionWidget extends StatelessWidget {
   final String? text;
   final IconData? icon;
   final Function()? onTap;
+  final TextStyle? style;
   final Color? color;
   @override
   Widget build(BuildContext context) {
@@ -35,10 +37,10 @@ class IconActionWidget extends StatelessWidget {
       onTap: onTap,
       alignment: Alignment.center,
       child: Row(
-        spacing: space10,
+        spacing: space5,
         children: [
           Icon(icon, size: size, color: color ?? AppColors.app),
-          if (text != null) PubTextStyle(text),
+          if (text != null) PubTextStyle(text, style: style),
         ],
       ),
     );

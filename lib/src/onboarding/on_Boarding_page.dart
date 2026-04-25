@@ -11,7 +11,7 @@ import '../../../public/widgets/const/custom_button.dart';
 import '../../../public/widgets/const/navigation.dart';
 
 class OnBoardingPage extends StatefulWidget {
-  const OnBoardingPage({Key? key}) : super(key: key);
+  const OnBoardingPage({super.key});
 
   @override
   State<OnBoardingPage> createState() => _OnBoardingPageState();
@@ -123,17 +123,8 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
               Expanded(
                 child: CustomButton(
                   text: islast ? Strings.logIn : Strings.skip,
-                  buttonWhite:
-                      true, // Transparent/Dark with white text based on theme
-                  buttonColor: AppColors.black, // Dark button as seen in design
-                  styleTextButton: AppText.whiteM,
-                  ontap: () {
-                    if (islast) {
-                      _goToLogin();
-                    } else {
-                      _onSkip();
-                    }
-                  },
+                  buttonWhite: true,
+                  ontap: () => islast ? _goToLogin() : _onSkip(),
                 ),
               ),
               const SizedBox(width: 16),
@@ -143,13 +134,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                   buttonColor:
                       AppColors.blue, // Primary blue button from design
                   styleTextButton: AppText.whiteM,
-                  ontap: () {
-                    if (!islast) {
-                      _onNext();
-                    } else {
-                      _getStarted();
-                    }
-                  },
+                  ontap: () => !islast ? _onNext() : _getStarted(),
                 ),
               ),
             ],

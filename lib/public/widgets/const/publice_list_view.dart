@@ -105,7 +105,10 @@ class _PublicListViewState<T> extends State<PublicListView<T>> {
                     physics: widget.physics,
                     scrollDirection: widget.scrollDirection,
                     itemCount: widget.items.length + (isLoadingMore ? 1 : 0),
-                    padding: EdgeInsets.all(widget.padding ?? space15),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: widget.padding ?? space15,
+                      vertical: widget.padding ?? 0,
+                    ),
                     gridDelegate: AppRespons.gridViewWithFixed(
                       mainAxisSpacing: widget.mainAxisSpacing ?? space15,
                       crossAxisSpacing: widget.crossAxisSpacing ?? space15,
@@ -141,7 +144,10 @@ class _PublicListViewState<T> extends State<PublicListView<T>> {
                     physics: widget.physics,
                     scrollDirection: widget.scrollDirection,
                     itemCount: widget.items.length + (isLoadingMore ? 1 : 0),
-                    padding: EdgeInsets.all(widget.padding ?? space15),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: widget.padding ?? space15,
+                      vertical: widget.padding ?? 0,
+                    ),
                     separatorBuilder: (context, index) =>
                         index < widget.items.length - 1
                         ? SizedBox(

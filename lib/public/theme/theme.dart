@@ -52,9 +52,9 @@ ThemeData lightTheme = ThemeData(
     headlineMedium: AppText.secondM,
     headlineSmall: AppText.secondS,
     //
-    labelLarge: AppText.labelL,
-    labelMedium: AppText.labelM,
-    labelSmall: AppText.labelS,
+    labelLarge: AppText.greyL,
+    labelMedium: AppText.greyM,
+    labelSmall: AppText.greyS,
   ),
 );
 
@@ -102,8 +102,8 @@ ThemeData darkTheme = ThemeData(
     headlineMedium: AppText.secondM,
     headlineSmall: AppText.secondS,
     //
-    labelLarge: AppText.labelL,
-    labelMedium: AppText.labelM,
-    labelSmall: AppText.labelS,
+    labelLarge: AppText.greyL,
+    labelMedium: AppText.greyM,
+    labelSmall: AppText.greyS,
   ),
 );

@@ -49,7 +49,8 @@ class _SplashPageState extends State<SplashPage>
     Future.delayed(Duration(seconds: animationTime), () {
       Navigation.pushNamed(
         context,
-        AppRoutes.updatePage,
+        AppRoutes.onBoarding,
+        // AppRoutes.updatePage,
         type: PageTransitionType.sharedAxisScale,
       );
     });

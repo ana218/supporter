@@ -32,7 +32,7 @@ class PubTextStyle extends StatelessWidget {
     return isHTML
         ? HtmlWidget(
             cleanHtml(text ?? ''),
-            textStyle: const TextStyle(fontSize: 14, height: 1.6),
+            textStyle: style ?? const TextStyle(fontSize: 14, height: 1.6),
           )
         : Text(
             text ?? "",
@@ -40,7 +40,7 @@ class PubTextStyle extends StatelessWidget {
             textAlign: textAlign,
             maxLines: maxLines,
             overflow: overflow,
-            strutStyle: StrutStyle(height: 1.5, forceStrutHeight: true),
+            strutStyle: StrutStyle(height: 1.3, forceStrutHeight: true),
           );
   }
 }

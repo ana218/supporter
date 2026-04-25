@@ -2,157 +2,151 @@ import 'package:flutter/material.dart';
 
 import '../../shared/strings.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_text.dart';
 import '../../theme/theme.dart';
 import '../const/bottom_sheet_widget.dart';
+import '../const/custom_container_widget.dart';
 import 'custom_text_form_field.dart';
+import 'popup_menu_widget.dart';
 
-class SearchFilterWidget extends StatefulWidget {
+class SearchFilterWidget<T> extends StatefulWidget {
   const SearchFilterWidget({
     super.key,
     this.filterContentWidget,
     this.filterName,
     this.autofocus = false,
-    this.enabled = true,
-    this.closeKeyBoard = false,
-    this.hasBorder = false,
-    this.searchController,
+    required this.searchController,
     this.onFieldSubmitted,
-    this.onTap,
     this.onTapClose,
     this.margin,
     this.fillColor,
     this.search,
-    this.searchValue,
     this.keyboardType,
     this.onChanged,
     this.initFunction,
     this.iconPrefix,
     this.prefixIconPadding,
+    this.marginType,
+    this.onSelected,
+    this.menuList,
+    this.clearButton,
+    this.onTapFilter,
   });
 
   final Widget? filterContentWidget;
+  final Function()? clearButton;
   final String? filterName;
   final String? search;
-  final String? searchValue;
-  final TextEditingController? searchController;
-  // final String? initialValue;
 
-  final bool? hasBorder;
-  final bool autofocus;
-  final bool enabled;
-  final bool closeKeyBoard;
+  final bool? autofocus;
+  final TextEditingController searchController;
   final void Function(String)? onFieldSubmitted;
-  final void Function()? onTap;
   final void Function()? onTapClose;
   final double? margin;
+  final EdgeInsetsGeometry? marginType;
   final Color? fillColor;
   final TextInputType? keyboardType;
   final Function(String)? onChanged;
   final Function()? initFunction;
   final Widget? iconPrefix;
   final double? prefixIconPadding;
+  final Function()? onTapFilter;
+
+  final void Function(T)? onSelected;
+  final List<T>? menuList;
 
   @override
-  State<SearchFilterWidget> createState() => _SearchFilterWidgetState();
+  State<SearchFilterWidget<T>> createState() => _SearchFilterWidgetState<T>();
 }
 
-class _SearchFilterWidgetState extends State<SearchFilterWidget> {
-  TextEditingController search = TextEditingController();
-  @override
-  void initState() {
-    search = TextEditingController(text: widget.searchValue);
-    // TODO: implement initState
-    super.initState();
-  }
-
+class _SearchFilterWidgetState<T> extends State<SearchFilterWidget<T>> {
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.all(widget.margin ?? 0),
+    return Container(
+      margin: widget.marginType ?? EdgeInsets.all(widget.margin ?? 0),
+      // height: 45,
       child: Row(
+        spacing: space10,
         children: [
           Expanded(
             flex: 3,
             child: CustomTextFormField(
-              controller: search,
-              // widget.initialValue != null
-              //     ? widget.searchController
-              //     : null,
-              // initialValue: widget.initialValue,
-              onChanged: widget.onChanged,
-              // onChanged: (_) => setState(() => widget.searchController.text),
+              controller: widget.searchController,
               labelText: widget.search ?? Strings.search,
-              hasBorder: widget.hasBorder,
+              fillColor: AppColors.white,
+              hasBorder: true,
               keyboardType: widget.keyboardType,
-              autofocus: widget.autofocus,
-              enabled: widget.enabled,
-              closeKeyBoard: widget.closeKeyBoard,
-              iconPrefix:
-                  widget.iconPrefix ??
-                  Icon(Icons.search, color: AppColors.black),
-              iconSuffix:
-                  widget.searchController != null || search.text.isNotEmpty
+              iconSuffix: widget.searchController.text.isNotEmpty
                   ? InkWell(
                       onTap: () => setState(() {
-                        widget.searchController?.text = "";
-                        search.clear();
+                        widget.searchController.text = "";
                         if (widget.onTapClose != null) {
                           widget.onTapClose!();
                         }
                       }),
-                      child: Icon(Icons.close, color: AppColors.black),
+                      child: Icon(Icons.close, color: AppColors.app),
                     )
                   : null,
-              color: AppColors.white,
-              onTap: widget.onTap,
+              color: AppColors.app,
+              onChanged: widget.onChanged,
+              // onChanged: (_) => setState(() => widget.searchController.text),
               onFieldSubmitted: widget.onFieldSubmitted,
               prefixIconPadding: widget.prefixIconPadding,
+              iconPrefix:
+                  widget.iconPrefix ??
+                  Icon(Icons.search, color: AppColors.black),
             ),
           ),
+          if (widget.menuList?.isNotEmpty ?? false) ...[
+            PopupMenuWidget<T>(
+              filterName: widget.filterName,
+              menuList: widget.menuList,
+              onSelected: widget.onSelected,
+            ),
+          ],
           if (widget.filterContentWidget != null) ...[
-            const SizedBox(width: space10),
             Expanded(
-              flex: 1,
-              child: InkWell(
-                onTap: () {
-                  if (widget.initFunction != null) {
-                    widget.initFunction!();
-                  }
-                  bottomSheetWidget(
-                    context,
-                    widget.filterName ?? Strings.filter,
-                    (scrollController) => widget.filterContentWidget!,
-                    color: Theme.of(context).scaffoldBackgroundColor,
-                  );
-                },
-                child: Container(
-                  width: double.infinity,
-                  height: double.infinity,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).primaryColor,
-                    borderRadius: BorderRadius.circular(space10),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.filter_alt_outlined,
-                        color: Theme.of(context).cardColor,
-                        size: 20,
+              child: CustomContainerWidget(
+                color: AppColors.app,
+                paddingType: EdgeInsets.symmetric(
+                  horizontal: space10,
+                  vertical: space15,
+                ),
+                onTap:
+                    widget.onTapFilter ??
+                    () {
+                      if (widget.initFunction != null) {
+                        widget.initFunction!();
+                      }
+                      bottomSheetWidget(
+                        context,
+                        widget.filterName ?? Strings.filter,
+                        (scroll) => widget.filterContentWidget!,
+                        minHeight: .4,
+                        maxHeight: .7,
+                        clearButton: widget.clearButton,
+                        // color: AppColors.app,
+                      );
+                    },
+                child: Row(
+                  spacing: space5,
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.filter_alt_outlined,
+                      color: AppColors.black,
+                      size: 20,
+                    ),
+                    Flexible(
+                      child: Text(
+                        widget.filterName ?? Strings.filter,
+                        textAlign: TextAlign.center,
+                        style: AppText.bodyM,
                       ),
-                      const SizedBox(width: 5),
-                      Flexible(
-                        child: Text(
-                          widget.filterName ?? Strings.filter,
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.displayMedium,
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),

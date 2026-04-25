@@ -17,7 +17,7 @@ class CustomContainerWidget extends StatelessWidget {
     this.margin,
     this.alignment,
     this.hasBorder = false,
-    this.boxShadow = true,
+    this.boxShadow = false,
     this.isGradient = false,
     this.borderRadiusStyle,
     this.marginType,

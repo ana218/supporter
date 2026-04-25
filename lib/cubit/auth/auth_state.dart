@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../models/user/user_model.dart';
@@ -12,8 +14,12 @@ class AuthState with _$AuthState {
 
     // ========================================
     // 🔹 بيانات النماذج
+    File? image,
+    String? name,
     String? email,
+    String? phone,
     String? password,
+    String? confirmPass,
     bool? saveUser,
     UserModel? user,
     bool? darkMode,

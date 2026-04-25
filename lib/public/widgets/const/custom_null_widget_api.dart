@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-import '../../theme/app_colors.dart';
 import '../../theme/app_text.dart';
+import 'loding.dart';
 
 class CustomNullWidgetAPI extends StatelessWidget {
   const CustomNullWidgetAPI({
@@ -21,7 +21,8 @@ class CustomNullWidgetAPI extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return isLoading
-        ? Center(child: CircularProgressIndicator(color: AppColors.app))
+        ? genericLoadingWidgetForCarousalWithShimmerEffect(context)
+        // Center(child: CircularProgressIndicator(color: AppColors.app))
         : condition
         ? child
         : Center(

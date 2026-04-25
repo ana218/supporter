@@ -29,7 +29,7 @@ class NotivicationWidget extends StatelessWidget {
               Text(
                 '',
                 // DateTimeFormat.formatDate('item?.createdAt'),
-                style: AppText.labelS,
+                style: AppText.greyS,
               ),
               SizedBox(height: space5),
               Text('item?.desc', style: AppText.bodyM),

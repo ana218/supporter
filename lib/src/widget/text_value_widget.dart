@@ -29,9 +29,9 @@ class TextValueWidget extends StatelessWidget {
       mainAxisSize: mainAxisSize ?? MainAxisSize.max,
       mainAxisAlignment: mainAxisAlignment ?? MainAxisAlignment.start,
       children: [
-        PubTextStyle(text, style: textStyle ?? AppText.labelS),
+        PubTextStyle(text, style: textStyle ?? AppText.greyS),
         valueWidget ??
-            PubTextStyle(value ?? "", style: valueStyle ?? AppText.labelS),
+            PubTextStyle(value ?? "", style: valueStyle ?? AppText.greyS),
       ],
     );
   }

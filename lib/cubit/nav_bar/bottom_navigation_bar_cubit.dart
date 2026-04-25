@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 
+import '../../public/shared/images.dart';
 import '../../public/shared/strings.dart';
-import '../../src/home/home_page.dart';
+import '../../public/theme/app_colors.dart';
+import '../../src/activity/activity_page.dart';
+import '../../src/docs/docs_page.dart';
+import '../../src/financial/financial_page.dart';
+import '../../src/news/news_page.dart';
+import '../../src/vibes/vibes_page.dart';
 import 'bottom_navigation_bar_states.dart';
 
 class BottomNavBarCubit extends Cubit<BottomNavBarStates> {
@@ -13,42 +20,67 @@ class BottomNavBarCubit extends Cubit<BottomNavBarStates> {
   int curentIndex = 0;
 
   List<String> get title => [
-    Strings.activities,
-    Strings.reviewMeeting,
-    Strings.kpis,
-    Strings.timeSheet,
-    Strings.profile,
+    Strings.activity,
+    Strings.financial,
+    Strings.vibes,
+    Strings.news,
+    Strings.docs,
   ];
 
   List<BottomNavigationBarItem> get bottomItem => [
     BottomNavigationBarItem(
-      icon: const Icon(Icons.local_activity_outlined),
-      label: Strings.activities,
+      icon: SvgPicture.asset(
+        Images.home,
+        width: 24,
+        height: 24,
+        color: curentIndex == 0 ? AppColors.app : AppColors.grey,
+      ),
+      label: Strings.activity,
     ),
     BottomNavigationBarItem(
-      icon: const Icon(Icons.rate_review_outlined),
-      label: Strings.reviewMeeting,
+      icon: SvgPicture.asset(
+        Images.money,
+        width: 24,
+        height: 24,
+        color: curentIndex == 1 ? AppColors.app : AppColors.grey,
+      ),
+      label: Strings.financial,
     ),
     BottomNavigationBarItem(
-      icon: const Icon(Icons.bar_chart_rounded),
-      label: Strings.kpis,
+      icon: SvgPicture.asset(
+        Images.events,
+        width: 24,
+        height: 24,
+        color: curentIndex == 2 ? AppColors.app : AppColors.grey,
+      ),
+      label: Strings.vibes,
     ),
     BottomNavigationBarItem(
-      icon: const Icon(Icons.schedule_outlined),
-      label: Strings.timeSheet,
+      icon: SvgPicture.asset(
+        Images.news,
+        width: 24,
+        height: 24,
+        color: curentIndex == 3 ? AppColors.app : AppColors.grey,
+      ),
+      label: Strings.news,
     ),
     BottomNavigationBarItem(
-      icon: const Icon(Icons.person_2_outlined),
-      label: Strings.profile,
+      icon: SvgPicture.asset(
+        Images.files,
+        width: 24,
+        height: 24,
+        color: curentIndex == 4 ? AppColors.app : AppColors.grey,
+      ),
+      label: Strings.docs,
     ),
   ];
 
   List<Widget> get screens => const [
-    HomePage(),
-    HomePage(),
-    HomePage(),
-    HomePage(),
-    HomePage(),
+    ActivityPage(),
+    FinancialPage(),
+    VibesPage(),
+    NewsPage(),
+    DocsPage(),
   ];
 
   void changeBottomNavBar(int index) {

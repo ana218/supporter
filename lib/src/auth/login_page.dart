@@ -6,13 +6,14 @@ import '../../../../public/theme/theme.dart';
 import '../../cubit/auth/auth_cubit.dart';
 import '../../public/shared/images.dart';
 import '../../public/shared/strings.dart';
-import '../../public/theme/app_colors.dart';
 import '../../public/theme/app_text.dart';
 import '../../public/widgets/const/custom_button.dart';
 import '../../public/widgets/const/custom_image_widget.dart';
 import '../nav_bar/custom_scaffold_widget.dart';
 import 'widget/auth_form_widget.dart';
+import 'widget/create_account_widget.dart';
 import 'widget/remember_forgot_widgte.dart';
+import 'widget/socile_widget.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
@@ -24,9 +25,9 @@ class LoginPage extends StatelessWidget {
       builder: (context, authState) {
         final authCubit = context.read<AuthCubit>();
         return CustomScaffoldWidget(
-          body: Padding(
-            padding: const EdgeInsets.all(space15),
+          body: Center(
             child: SingleChildScrollView(
+              padding: const EdgeInsets.all(space20),
               child: Column(
                 spacing: space15,
                 mainAxisSize: MainAxisSize.min,
@@ -38,51 +39,20 @@ class LoginPage extends StatelessWidget {
                     assetImage: Images.logo,
                   ),
                   Text(
-                    Strings.tdp,
+                    Strings.appName,
                     style: AppText.bodyB.copyWith(fontSize: 22),
                   ),
                   AuthFormWidget(logo: false),
+                  RememberForgotWidgte(),
                   CustomButton(
                     condation: authState.loginLoading,
                     text: Strings.logIn,
                     ontap: () => authCubit.login(context),
                   ),
                   SizedBox(height: space5),
-                  Row(
-                    spacing: space15,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      CustomButton(
-                        width: 100,
-                        height: 40,
-                        borderRadius: 100,
-                        text: Strings.english,
-                        hasBorder: true,
-                        buttonColor: Strings.currentLocale == Strings.en
-                            ? AppColors.app.withOpacity(0.15)
-                            : AppColors.white.withOpacity(0.15),
-                        styleTextButton: Strings.currentLocale == Strings.en
-                            ? AppText.titleM
-                            : AppText.bodyM,
-                        ontap: () {},
-                      ),
-                      CustomButton(
-                        width: 100,
-                        height: 40,
-                        borderRadius: 100,
-                        text: Strings.arabic,
-                        hasBorder: true,
-                        buttonColor: Strings.currentLocale != Strings.en
-                            ? AppColors.app.withOpacity(0.15)
-                            : AppColors.white.withOpacity(0.15),
-                        styleTextButton: Strings.currentLocale != Strings.en
-                            ? AppText.titleM
-                            : AppText.bodyM,
-                        ontap: () => authCubit.login(context),
-                      ),
-                    ],
-                  ),
-                  RememberForgotWidgte(rememberMe: false),
+                  SocileWidget(),
+                  SizedBox(height: space5),
+                  CreateAccountWidget(),
                 ],
               ),
             ),

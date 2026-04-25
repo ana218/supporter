@@ -23,6 +23,7 @@ class CustomScaffoldWidget extends StatelessWidget {
       extendBody: true,
       extendBodyBehindAppBar: true,
       appBar: appBar,
+      backgroundColor: AppColors.bg,
       body: CustomContainerWidget(
         width: double.infinity,
         height: double.infinity,

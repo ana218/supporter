@@ -20,8 +20,12 @@ mixin _$AuthState {
   RequestStatus get loginStatus =>
       throw _privateConstructorUsedError; // ========================================
   // 🔹 بيانات النماذج
+  File? get image => throw _privateConstructorUsedError;
+  String? get name => throw _privateConstructorUsedError;
   String? get email => throw _privateConstructorUsedError;
+  String? get phone => throw _privateConstructorUsedError;
   String? get password => throw _privateConstructorUsedError;
+  String? get confirmPass => throw _privateConstructorUsedError;
   bool? get saveUser => throw _privateConstructorUsedError;
   UserModel? get user => throw _privateConstructorUsedError;
   bool? get darkMode => throw _privateConstructorUsedError;
@@ -41,8 +45,12 @@ abstract class $AuthStateCopyWith<$Res> {
   @useResult
   $Res call({
     RequestStatus loginStatus,
+    File? image,
+    String? name,
     String? email,
+    String? phone,
     String? password,
+    String? confirmPass,
     bool? saveUser,
     UserModel? user,
     bool? darkMode,
@@ -68,8 +76,12 @@ class _$AuthStateCopyWithImpl<$Res, $Val extends AuthState>
   @override
   $Res call({
     Object? loginStatus = null,
+    Object? image = freezed,
+    Object? name = freezed,
     Object? email = freezed,
+    Object? phone = freezed,
     Object? password = freezed,
+    Object? confirmPass = freezed,
     Object? saveUser = freezed,
     Object? user = freezed,
     Object? darkMode = freezed,
@@ -81,13 +93,29 @@ class _$AuthStateCopyWithImpl<$Res, $Val extends AuthState>
                 ? _value.loginStatus
                 : loginStatus // ignore: cast_nullable_to_non_nullable
                       as RequestStatus,
+            image: freezed == image
+                ? _value.image
+                : image // ignore: cast_nullable_to_non_nullable
+                      as File?,
+            name: freezed == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String?,
             email: freezed == email
                 ? _value.email
                 : email // ignore: cast_nullable_to_non_nullable
                       as String?,
+            phone: freezed == phone
+                ? _value.phone
+                : phone // ignore: cast_nullable_to_non_nullable
+                      as String?,
             password: freezed == password
                 ? _value.password
                 : password // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            confirmPass: freezed == confirmPass
+                ? _value.confirmPass
+                : confirmPass // ignore: cast_nullable_to_non_nullable
                       as String?,
             saveUser: freezed == saveUser
                 ? _value.saveUser
@@ -136,8 +164,12 @@ abstract class _$$AuthStateImplCopyWith<$Res>
   @useResult
   $Res call({
     RequestStatus loginStatus,
+    File? image,
+    String? name,
     String? email,
+    String? phone,
     String? password,
+    String? confirmPass,
     bool? saveUser,
     UserModel? user,
     bool? darkMode,
@@ -163,8 +195,12 @@ class __$$AuthStateImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? loginStatus = null,
+    Object? image = freezed,
+    Object? name = freezed,
     Object? email = freezed,
+    Object? phone = freezed,
     Object? password = freezed,
+    Object? confirmPass = freezed,
     Object? saveUser = freezed,
     Object? user = freezed,
     Object? darkMode = freezed,
@@ -176,13 +212,29 @@ class __$$AuthStateImplCopyWithImpl<$Res>
             ? _value.loginStatus
             : loginStatus // ignore: cast_nullable_to_non_nullable
                   as RequestStatus,
+        image: freezed == image
+            ? _value.image
+            : image // ignore: cast_nullable_to_non_nullable
+                  as File?,
+        name: freezed == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String?,
         email: freezed == email
             ? _value.email
             : email // ignore: cast_nullable_to_non_nullable
                   as String?,
+        phone: freezed == phone
+            ? _value.phone
+            : phone // ignore: cast_nullable_to_non_nullable
+                  as String?,
         password: freezed == password
             ? _value.password
             : password // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        confirmPass: freezed == confirmPass
+            ? _value.confirmPass
+            : confirmPass // ignore: cast_nullable_to_non_nullable
                   as String?,
         saveUser: freezed == saveUser
             ? _value.saveUser
@@ -210,8 +262,12 @@ class __$$AuthStateImplCopyWithImpl<$Res>
 class _$AuthStateImpl extends _AuthState {
   const _$AuthStateImpl({
     this.loginStatus = RequestStatus.initial,
+    this.image,
+    this.name,
     this.email,
+    this.phone,
     this.password,
+    this.confirmPass,
     this.saveUser,
     this.user,
     this.darkMode,
@@ -224,9 +280,17 @@ class _$AuthStateImpl extends _AuthState {
   // ========================================
   // 🔹 بيانات النماذج
   @override
+  final File? image;
+  @override
+  final String? name;
+  @override
   final String? email;
   @override
+  final String? phone;
+  @override
   final String? password;
+  @override
+  final String? confirmPass;
   @override
   final bool? saveUser;
   @override
@@ -238,7 +302,7 @@ class _$AuthStateImpl extends _AuthState {
 
   @override
   String toString() {
-    return 'AuthState(loginStatus: $loginStatus, email: $email, password: $password, saveUser: $saveUser, user: $user, darkMode: $darkMode, error: $error)';
+    return 'AuthState(loginStatus: $loginStatus, image: $image, name: $name, email: $email, phone: $phone, password: $password, confirmPass: $confirmPass, saveUser: $saveUser, user: $user, darkMode: $darkMode, error: $error)';
   }
 
   @override
@@ -248,9 +312,14 @@ class _$AuthStateImpl extends _AuthState {
             other is _$AuthStateImpl &&
             (identical(other.loginStatus, loginStatus) ||
                 other.loginStatus == loginStatus) &&
+            (identical(other.image, image) || other.image == image) &&
+            (identical(other.name, name) || other.name == name) &&
             (identical(other.email, email) || other.email == email) &&
+            (identical(other.phone, phone) || other.phone == phone) &&
             (identical(other.password, password) ||
                 other.password == password) &&
+            (identical(other.confirmPass, confirmPass) ||
+                other.confirmPass == confirmPass) &&
             (identical(other.saveUser, saveUser) ||
                 other.saveUser == saveUser) &&
             (identical(other.user, user) || other.user == user) &&
@@ -263,8 +332,12 @@ class _$AuthStateImpl extends _AuthState {
   int get hashCode => Object.hash(
     runtimeType,
     loginStatus,
+    image,
+    name,
     email,
+    phone,
     password,
+    confirmPass,
     saveUser,
     user,
     darkMode,
@@ -283,8 +356,12 @@ class _$AuthStateImpl extends _AuthState {
 abstract class _AuthState extends AuthState {
   const factory _AuthState({
     final RequestStatus loginStatus,
+    final File? image,
+    final String? name,
     final String? email,
+    final String? phone,
     final String? password,
+    final String? confirmPass,
     final bool? saveUser,
     final UserModel? user,
     final bool? darkMode,
@@ -296,9 +373,17 @@ abstract class _AuthState extends AuthState {
   RequestStatus get loginStatus; // ========================================
   // 🔹 بيانات النماذج
   @override
+  File? get image;
+  @override
+  String? get name;
+  @override
   String? get email;
   @override
+  String? get phone;
+  @override
   String? get password;
+  @override
+  String? get confirmPass;
   @override
   bool? get saveUser;
   @override

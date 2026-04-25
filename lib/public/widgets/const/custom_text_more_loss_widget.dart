@@ -23,7 +23,7 @@ class _CustomTextMorelossWidgetState extends State<CustomTextMorelossWidget> {
       spacing: space5,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(PubFun.capitalFirstLetter('Detalis'), style: AppText.labelS),
+        Text(PubFun.capitalFirstLetter('Detalis'), style: AppText.greyS),
         RichText(
           // textAlign: TextAlign.end,
           text: TextSpan(

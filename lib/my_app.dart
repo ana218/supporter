@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'cubit/auth/auth_cubit.dart';
 import 'cubit/auth/auth_state.dart';
+import 'cubit/financial/financial_cubit.dart';
 import 'cubit/nav_bar/bottom_navigation_bar_cubit.dart';
 import 'public/helpers/init_getit.dart';
 import 'public/routes/app_route_observer.dart';
@@ -21,6 +22,8 @@ class MyApp extends StatelessWidget {
         // auth
         BlocProvider(create: (context) => getIt<BottomNavBarCubit>()),
         RouteAwareBlocProvider(create: (_) => getIt<AuthCubit>()),
+
+        RouteAwareBlocProvider(create: (_) => getIt<FinancialCubit>()),
       ],
       child: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {},

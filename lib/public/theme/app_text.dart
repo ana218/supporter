@@ -22,7 +22,7 @@ class AppText {
   );
   static TextStyle get whiteS => TextStyle(
     fontSize: AppRespons.fontSize(),
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w500,
     color: AppColors.white,
   );
 
@@ -44,7 +44,7 @@ class AppText {
   );
   static TextStyle get bodyS => TextStyle(
     fontSize: AppRespons.fontSize(),
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w500,
     color: AppColors.black,
   );
 
@@ -66,7 +66,7 @@ class AppText {
   );
   static TextStyle get titleS => TextStyle(
     fontSize: AppRespons.fontSize(),
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w500,
     color: AppColors.app,
   );
 
@@ -88,7 +88,7 @@ class AppText {
   );
   static TextStyle get secondS => TextStyle(
     fontSize: AppRespons.fontSize(),
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w500,
     color: AppColors.second,
   );
 
@@ -110,7 +110,7 @@ class AppText {
   );
   static TextStyle get thirdS => TextStyle(
     fontSize: AppRespons.fontSize(),
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w500,
     color: AppColors.third,
   );
 
@@ -132,7 +132,7 @@ class AppText {
   );
   static TextStyle get greenS => TextStyle(
     fontSize: AppRespons.fontSize(),
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w500,
     color: AppColors.green,
   );
 
@@ -154,7 +154,7 @@ class AppText {
   );
   static TextStyle get orangeS => TextStyle(
     fontSize: AppRespons.fontSize(),
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w500,
     color: AppColors.orange,
   );
 
@@ -176,29 +176,29 @@ class AppText {
   );
   static TextStyle get redS => TextStyle(
     fontSize: AppRespons.fontSize(),
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w500,
     color: AppColors.red,
   );
 
   // label
-  static TextStyle get labelB => TextStyle(
+  static TextStyle get greyB => TextStyle(
     fontSize: AppRespons.fontSize(size: "B"),
     fontWeight: FontWeight.w800,
     color: AppColors.grey,
   );
-  static TextStyle get labelL => TextStyle(
+  static TextStyle get greyL => TextStyle(
     fontSize: AppRespons.fontSize(size: "L"),
     fontWeight: FontWeight.bold,
     color: AppColors.grey,
   );
-  static TextStyle get labelM => TextStyle(
+  static TextStyle get greyM => TextStyle(
     fontSize: AppRespons.fontSize(size: "M"),
     fontWeight: FontWeight.bold,
     color: AppColors.grey,
   );
-  static TextStyle get labelS => TextStyle(
+  static TextStyle get greyS => TextStyle(
     fontSize: AppRespons.fontSize(),
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w500,
     color: AppColors.grey,
   );
 

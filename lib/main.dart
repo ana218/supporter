@@ -9,7 +9,6 @@ void main() async {
   await di.init();
   await DioHelper().init();
   await EasyLocalization.ensureInitialized();
-
   runApp(
     EasyLocalization(
       startLocale: const Locale('en'),

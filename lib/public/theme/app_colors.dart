@@ -40,8 +40,14 @@ class AppColors {
   static const Color amberAccentColor = Colors.amberAccent;
   static const Color amberAccentColorDark = Colors.amberAccent;
 
+  static const Color indigoAccentColor = Colors.indigoAccent;
+  static const Color indigoAccentColorDark = Colors.indigoAccent;
+
   static const Color pinkColor = Colors.pink;
   static const Color pinkColorDark = Colors.pink;
+
+  static const Color darkGreenColor = Color(0xFF1A3831);
+  static const Color darkGreenColorDark = Color(0xFF1A3831);
 
   // ================================================
 
@@ -98,7 +104,13 @@ class AppColors {
   static Color get amberAccent =>
       Strings.darkMode == true ? amberAccentColorDark : amberAccentColor;
 
+  static Color get indigoAccent =>
+      Strings.darkMode == true ? indigoAccentColorDark : indigoAccentColor;
+
   static Color get pink => Strings.darkMode == true ? pinkColorDark : pinkColor;
+
+  static Color get darkGreen =>
+      Strings.darkMode == true ? darkGreenColorDark : darkGreenColor;
 
   static Color get bg => Strings.darkMode == true ? bgColorDark : bgColor;
 

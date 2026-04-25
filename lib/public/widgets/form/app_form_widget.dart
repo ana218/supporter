@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../../src/widget/pub_text_style.dart';
 import '../../theme/theme.dart';
 import 'custom_text_form_field.dart';
 import 'drop_down_widget.dart';
-import '../../../src/widget/pub_text_style.dart';
 
 class AppFormWidget extends StatefulWidget {
   const AppFormWidget({
@@ -13,6 +13,8 @@ class AppFormWidget extends StatefulWidget {
     this.value,
     this.controller,
     this.closeKeyBoard = false,
+    this.obscureText = false,
+    this.iconPrefix,
     this.iconSuffix,
     this.onTap,
     this.onChanged,
@@ -31,7 +33,9 @@ class AppFormWidget extends StatefulWidget {
   final List<String?>? items;
   final Function(String?)? newValue;
 
+  final bool obscureText;
   final bool closeKeyBoard;
+  final Widget? iconPrefix;
   final Widget? iconSuffix;
   final Function()? onTap;
   final Function(String)? onChanged;
@@ -65,7 +69,9 @@ class _AppFormWidgetState extends State<AppFormWidget> {
             hintText: widget.hint,
             minLines: widget.minLines,
             maxLines: widget.maxLines,
+            obscureText: widget.obscureText,
             closeKeyBoard: widget.closeKeyBoard,
+            iconPrefix: widget.iconPrefix,
             iconSuffix: widget.iconSuffix,
             keyboardType: widget.keyboardType,
             onTap: widget.onTap,

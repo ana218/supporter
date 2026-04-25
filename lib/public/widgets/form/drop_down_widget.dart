@@ -199,7 +199,7 @@ class _DropDownWidgetState extends State<DropDownWidget> {
                           overflow: TextOverflow.ellipsis,
                           style: v != null || widget.initialValue != null
                               ? AppText.bodyM
-                              : AppText.labelS,
+                              : AppText.greyS,
                         ),
                       ),
                     ],
@@ -216,7 +216,7 @@ class _DropDownWidgetState extends State<DropDownWidget> {
         if (widget.isValid)
           Padding(
             padding: EdgeInsets.only(top: space10),
-            child: Text(Messages.missingData, style: AppText.labelM),
+            child: Text(Messages.missingData, style: AppText.greyM),
           ),
       ],
     );
