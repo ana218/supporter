@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../cubit/auth/auth_cubit.dart';
 import '../../cubit/financial/financial_cubit.dart';
 import '../../cubit/nav_bar/bottom_navigation_bar_cubit.dart';
+import '../../cubit/vibes/vibes_cubit.dart';
 import '../../models/user/user_model.dart';
 import '../shared/strings.dart';
 import 'shared_prefs_helper.dart';
@@ -24,4 +25,5 @@ Future<void> init() async {
   getIt.registerLazySingleton<AuthCubit>(() => AuthCubit());
 
   getIt.registerLazySingleton<FinancialCubit>(() => FinancialCubit());
+  getIt.registerLazySingleton<VibesCubit>(() => VibesCubit());
 }
