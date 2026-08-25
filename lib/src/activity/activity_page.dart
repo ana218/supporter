@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:supporter/public/widgets/const/publice_list_view.dart';
 
+import '../../public/routes/routes.dart';
 import '../../public/theme/app_colors.dart';
 import '../../public/theme/app_text.dart';
 import '../../public/theme/theme.dart';
-import '../mic and voice/convert_voice_to_text_widget.dart';
+import '../../public/widgets/const/custom_container_widget.dart';
+import '../../public/widgets/const/custom_null_widget_api.dart';
+import '../../public/widgets/const/navigation.dart';
 import '../widget/stack_floating_widget.dart';
 import 'activity_details_page.dart';
 import 'view/urgent_action_view.dart';
@@ -138,22 +142,18 @@ class _ActivityPageState extends State<ActivityPage> {
     final filtered = _filtered;
 
     return StackFloatingWidget(
-      floatingWidget: ConvertVoiceToTextWidget(
-        textResult: (val) {
-          print('val == $val');
-        },
-      ),
+      // floatingWidget: ConvertVoiceToTextWidget(
+      //   textResult: (val) {
+      //     print('val == $val');
+      //   },
+      // ),
+      onTapFloating: () => Navigation.push(context, AppRoutes.addActivity),
       child: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(child: UrgentActionView()),
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(
-                space15,
-                space20,
-                space15,
-                space5,
-              ),
+              padding: const EdgeInsets.all(space15),
               child: Row(
                 children: [
                   Text('Activity', style: AppText.bodyL),
@@ -186,34 +186,26 @@ class _ActivityPageState extends State<ActivityPage> {
           SliverToBoxAdapter(
             child: SizedBox(
               height: 36,
-              child: ListView.separated(
+              child: PublicListView(
+                isLoading: false,
                 scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: space15),
-                itemCount: _kFilters.length,
-                separatorBuilder: (context2, index2) => const SizedBox(width: 8),
-                itemBuilder: (_, i) {
+                items: _kFilters,
+                itemBuilder: (_, _, i) {
                   final selected = _filterIndex == i;
-                  return GestureDetector(
+                  return CustomContainerWidget(
                     onTap: () => setState(() => _filterIndex = i),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 7,
-                      ),
-                      decoration: BoxDecoration(
-                        color: selected ? AppColors.app : AppColors.white,
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(
-                          color: selected
-                              ? AppColors.app
-                              : AppColors.grey.withValues(alpha: 0.35),
-                        ),
-                      ),
-                      child: Text(
-                        _kFilters[i],
-                        style: selected ? AppText.whiteS : AppText.greyS,
-                      ),
+                    paddingType: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 7,
+                    ),
+                    color: selected ? AppColors.app : AppColors.white,
+                    borderRadius: 20,
+                    borderColor: selected
+                        ? AppColors.app
+                        : AppColors.grey.withValues(alpha: 0.35),
+                    child: Text(
+                      _kFilters[i],
+                      style: selected ? AppText.whiteS : AppText.greyS,
                     ),
                   );
                 },
@@ -221,57 +213,33 @@ class _ActivityPageState extends State<ActivityPage> {
             ),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: space10)),
-          if (filtered.isEmpty)
-            const SliverFillRemaining(child: _EmptyState())
-          else
-            SliverList(
+          // if (filtered.isEmpty)
+          // const SliverFillRemaining(child: _EmptyState()),
+          // else
+          CustomNullWidgetAPI(
+            condition: true,
+            isLoading: false,
+            child: SliverList(
               delegate: SliverChildBuilderDelegate(
+                childCount: filtered.length,
                 (context, index) => ActivityWidget(
                   item: filtered[index],
-                  onTap: () => Navigator.push(
+                  onTap: () => Navigation.push(
                     context,
-                    MaterialPageRoute(
-                      builder: (_) =>
-                          ActivityDetailsPage(item: filtered[index]),
-                    ),
+                    AppRoutes.activityDetails,
+                    arguments: ActivityDetailsPage(item: filtered[index]),
                   ),
+                  // Navigator.push(
+                  //   context,
+                  //   MaterialPageRoute(
+                  //     builder: (_) =>
+                  //         ActivityDetailsPage(item: filtered[index]),
+                  //   ),
+                  // ),
                 ),
-                childCount: filtered.length,
               ),
             ),
-          const SliverToBoxAdapter(child: SizedBox(height: 80)),
-        ],
-      ),
-    );
-  }
-}
-
-class _EmptyState extends StatelessWidget {
-  const _EmptyState();
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            width: 72,
-            height: 72,
-            decoration: BoxDecoration(
-              color: AppColors.app.withValues(alpha: 0.08),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              Icons.inbox_outlined,
-              size: 34,
-              color: AppColors.app,
-            ),
           ),
-          const SizedBox(height: space15),
-          Text('No activity yet', style: AppText.bodyM),
-          const SizedBox(height: space5),
-          Text('Nothing to show for this filter', style: AppText.greyS),
         ],
       ),
     );

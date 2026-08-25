@@ -86,7 +86,11 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
               color: Colors.white.withValues(alpha: 0.2),
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.share_outlined, color: Colors.white, size: 20),
+            child: const Icon(
+              Icons.share_outlined,
+              color: Colors.white,
+              size: 20,
+            ),
           ),
         ),
       ],
@@ -94,10 +98,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
         background: Container(
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [
-                item.iconColor,
-                item.iconColor.withValues(alpha: 0.75),
-              ],
+              colors: [item.iconColor, item.iconColor.withValues(alpha: 0.75)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -117,7 +118,11 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                   child: Icon(item.icon, color: Colors.white, size: 36),
                 ),
                 const SizedBox(height: 14),
-                Text(item.title, style: AppText.whiteL, textAlign: TextAlign.center),
+                Text(
+                  item.title,
+                  style: AppText.whiteL,
+                  textAlign: TextAlign.center,
+                ),
                 const SizedBox(height: 6),
                 Text(item.time, style: AppText.whiteS.copyWith(fontSize: 13)),
               ],
@@ -156,9 +161,7 @@ class _InfoCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(
-                child: Text(item.subtitle, style: AppText.bodyS),
-              ),
+              Expanded(child: Text(item.subtitle, style: AppText.bodyS)),
               const SizedBox(width: 8),
               _StatusBadge(isRead: isRead, color: item.iconColor),
             ],
@@ -168,7 +171,10 @@ class _InfoCard extends StatelessWidget {
             Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: item.iconColor.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(20),
@@ -261,10 +267,7 @@ class _DescriptionCard extends StatelessWidget {
           ),
         ],
       ),
-      child: Text(
-        description,
-        style: AppText.bodyS.copyWith(height: 1.6),
-      ),
+      child: Text(description, style: AppText.bodyS.copyWith(height: 1.6)),
     );
   }
 }

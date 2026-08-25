@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../splash_page.dart';
+import '../../src/activity/activity_details_page.dart';
+import '../../src/activity/add_activity_page.dart';
 import '../../src/auth/change_password_page.dart';
 import '../../src/auth/forget_password_page.dart';
 import '../../src/auth/login_page.dart';
@@ -49,6 +51,10 @@ class AppRoutes {
     forgetPass: (context, args) => args ?? const ForgetPasswordPage(),
 
     navBar: (context, args) => args ?? const NavBarPage(),
+
+    addActivity: (context, args) => args ?? const AddActivityPage(),
+    activityDetails: (context, args) => args ?? ActivityDetailsPage(item: args),
+
     addDoc: (context, args) => args ?? const AddDocPage(),
     docDetails: (context, args) => args ?? const DocDetailsPage(),
 

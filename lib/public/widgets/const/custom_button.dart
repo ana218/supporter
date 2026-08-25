@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../shared/strings.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_text.dart';
+import '../../theme/theme.dart';
 import 'custom_container_widget.dart';
 
 class CustomButton extends StatelessWidget {
@@ -71,6 +72,7 @@ class CustomButton extends StatelessWidget {
                     : AppColors.app),
             isGradient: Strings.darkMode ? false : isGradient ?? false,
             child: Row(
+              spacing: space5,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 if (icon != null) ...[icon!],

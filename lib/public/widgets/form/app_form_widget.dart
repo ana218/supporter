@@ -23,6 +23,8 @@ class AppFormWidget extends StatefulWidget {
     this.maxLines,
     this.items,
     this.newValue,
+    this.validator,
+    this.initfunction,
   });
   final String? text;
   final String? hint;
@@ -37,9 +39,11 @@ class AppFormWidget extends StatefulWidget {
   final bool closeKeyBoard;
   final Widget? iconPrefix;
   final Widget? iconSuffix;
+  final Function()? initfunction;
   final Function()? onTap;
   final Function(String)? onChanged;
   final TextInputType? keyboardType;
+  final String? Function(String?)? validator;
 
   @override
   State<AppFormWidget> createState() => _AppFormWidgetState();
@@ -49,9 +53,22 @@ class _AppFormWidgetState extends State<AppFormWidget> {
   TextEditingController? value = TextEditingController();
 
   @override
-  void didUpdateWidget(covariant AppFormWidget oldWidget) {
-    value?.text = widget.value ?? '';
+  void initState() {
+    // value?.text = widget.value ?? '';
+    value = TextEditingController(text: widget.value ?? '');
+    widget.initfunction?.call();
+    super.initState();
+  }
 
+  @override
+  void didUpdateWidget(covariant AppFormWidget oldWidget) {
+    // value?.text = widget.value ?? '';
+    if (widget.value != oldWidget.value && widget.value != value?.text) {
+      value?.value = TextEditingValue(
+        text: widget.value ?? '',
+        selection: TextSelection.collapsed(offset: (widget.value ?? '').length),
+      );
+    }
     // TODO: implement didUpdateWidget
     super.didUpdateWidget(oldWidget);
   }
@@ -65,6 +82,7 @@ class _AppFormWidgetState extends State<AppFormWidget> {
         if (widget.text != null) PubTextStyle(widget.text),
         if (widget.items?.isEmpty ?? true)
           CustomTextFormField(
+            validator: widget.validator,
             controller: value ?? widget.controller,
             hintText: widget.hint,
             minLines: widget.minLines,
@@ -83,6 +101,7 @@ class _AppFormWidgetState extends State<AppFormWidget> {
             initialValue: (value?.text.isEmpty ?? true) ? null : value?.text,
             resetV: widget.value != null ? true : false,
             items: widget.items ?? [],
+
             newValue: widget.newValue,
           ),
       ],

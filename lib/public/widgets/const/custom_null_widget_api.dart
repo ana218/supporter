@@ -1,7 +1,9 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
+import '../../theme/app_colors.dart';
 import '../../theme/app_text.dart';
+import '../../theme/theme.dart';
+import 'custom_container_widget.dart';
 import 'loding.dart';
 
 class CustomNullWidgetAPI extends StatelessWidget {
@@ -26,7 +28,26 @@ class CustomNullWidgetAPI extends StatelessWidget {
         : condition
         ? child
         : Center(
-            child: Text(nullText ?? "No Data Found".tr(), style: AppText.bodyM),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                CustomContainerWidget(
+                  width: 72,
+                  height: 72,
+                  color: AppColors.app.withValues(alpha: 0.08),
+                  child: Icon(
+                    Icons.inbox_outlined,
+                    size: 34,
+                    color: AppColors.app,
+                  ),
+                ),
+                const SizedBox(height: space15),
+                Text('No activity yet', style: AppText.bodyM),
+                const SizedBox(height: space5),
+                Text('Nothing to show for this filter', style: AppText.greyS),
+              ],
+            ),
           );
   }
 }
